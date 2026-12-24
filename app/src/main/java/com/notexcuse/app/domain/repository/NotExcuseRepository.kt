@@ -57,6 +57,7 @@ interface NotExcuseRepository {
     suspend fun updateTamperWarningEnabled(enabled: Boolean)
     suspend fun updateDeviceOwnerSuspensionEnabled(enabled: Boolean)
     suspend fun acceptAccessibilityDisclosure()
+    suspend fun updateLanguageCode(code: String)
     suspend fun markFridayReminderSent(dateIso: String)
     suspend fun refreshCurrentDate()
 }

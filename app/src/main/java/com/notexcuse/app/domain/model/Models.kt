@@ -115,7 +115,8 @@ data class UserPreferences(
     val lastFridayReminderDateIso: String = "",
     val timeTamperDetected: Boolean = false,
     val timeTamperReason: String = "",
-    val accessibilityDisclosureAccepted: Boolean = false
+    val accessibilityDisclosureAccepted: Boolean = false,
+    val languageCode: String = "bn"
 )
 
 data class TimeTamperCheckResult(

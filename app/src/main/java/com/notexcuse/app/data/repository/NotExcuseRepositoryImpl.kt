@@ -721,6 +721,9 @@ class NotExcuseRepositoryImpl(
     override suspend fun acceptAccessibilityDisclosure() =
         preferences.setAccessibilityDisclosureAccepted(true)
 
+    override suspend fun updateLanguageCode(code: String) =
+        preferences.setLanguageCode(code)
+
     override suspend fun markFridayReminderSent(dateIso: String) =
         preferences.setLastFridayReminderDate(dateIso)
 

@@ -4,9 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Timer
@@ -40,9 +43,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notexcuse.app.core.AppLanguage
 import com.notexcuse.app.core.Constants
 import com.notexcuse.app.core.Formatters
+import com.notexcuse.app.core.MotivationalQuotes
 import com.notexcuse.app.domain.model.AppStatus
 import com.notexcuse.app.domain.model.ControlledAppState
 import com.notexcuse.app.ui.components.AppIconImage
@@ -51,6 +57,7 @@ import com.notexcuse.app.ui.components.NeCard
 import com.notexcuse.app.ui.components.SectionHeader
 import com.notexcuse.app.ui.components.StatusBadge
 import com.notexcuse.app.ui.theme.NeColors
+import com.notexcuse.app.ui.theme.NotoSansBengaliFontFamily
 
 @Composable
 fun HomeScreen(
@@ -72,6 +79,12 @@ fun HomeScreen(
                 coreProtected = state.permissions.coreProtectionActive,
                 todayDateIso = state.todayDateIso,
                 onNavigateToSecurity = onNavigateToSecurity
+            )
+        }
+
+        item {
+            MotivationalMessageCard(
+                language = AppLanguage.fromCode(state.preferences.languageCode)
             )
         }
 
@@ -339,6 +352,67 @@ private fun HeroHeader(
                     text = "Today: $todayDateIso",
                     style = MaterialTheme.typography.labelSmall,
                     color = NeColors.TextMuted
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MotivationalMessageCard(language: AppLanguage) {
+    val isBengali = language == AppLanguage.BENGALI
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        NeColors.SurfaceElevated,
+                        NeColors.EmeraldSoft.copy(alpha = 0.35f)
+                    )
+                )
+            )
+            .testTag("home_motivational_card")
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .padding(16.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(3.dp)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(4.dp))
+                    .background(NeColors.Emerald)
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Rounded.FormatQuote,
+                        contentDescription = null,
+                        tint = NeColors.Emerald,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = MotivationalQuotes.title(language),
+                        fontFamily = if (isBengali) NotoSansBengaliFontFamily else null,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = NeColors.Emerald
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = MotivationalQuotes.body(language),
+                    fontFamily = if (isBengali) NotoSansBengaliFontFamily else null,
+                    style = MaterialTheme.typography.bodyMedium,
+                    lineHeight = if (isBengali) 22.sp else 20.sp,
+                    color = NeColors.TextPrimary
                 )
             }
         }

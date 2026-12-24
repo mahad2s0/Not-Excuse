@@ -3,6 +3,7 @@ package com.notexcuse.app.receiver
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.os.UserManager
 import com.notexcuse.app.NotExcuseApplication
 import com.notexcuse.app.core.Constants
 import com.notexcuse.app.domain.model.SecurityEventType
@@ -19,6 +20,12 @@ class BootReceiver : BroadcastReceiver() {
             action != Intent.ACTION_LOCKED_BOOT_COMPLETED &&
             action != Intent.ACTION_MY_PACKAGE_REPLACED
         ) return
+
+        // Direct Boot guard: credential-encrypted Room/DataStore cannot be opened before unlock.
+        val userManager = context.getSystemService(UserManager::class.java)
+        if (userManager != null && !userManager.isUserUnlocked) {
+            return
+        }
 
         val pendingResult = goAsync()
         val app = context.applicationContext as? NotExcuseApplication

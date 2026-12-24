@@ -58,7 +58,9 @@ class UsageMonitorForegroundService : Service() {
         super.onCreate()
         val app = applicationContext as NotExcuseApplication
         app.container.notificationHelper.createChannels()
-        startForegroundSafely("Monitoring your daily app limits")
+        if (!startForegroundSafely("Monitoring your daily app limits")) {
+            return
+        }
         lastTickElapsedMillis = SystemClock.elapsedRealtime()
         startLoop()
     }
@@ -83,10 +85,10 @@ class UsageMonitorForegroundService : Service() {
         return START_STICKY
     }
 
-    private fun startForegroundSafely(text: String) {
+    private fun startForegroundSafely(text: String): Boolean {
         val app = applicationContext as NotExcuseApplication
         val notification = app.container.notificationHelper.buildMonitorNotification(text)
-        runCatching {
+        return runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 startForeground(
                     Constants.NOTIFICATION_ID_MONITOR,
@@ -96,7 +98,9 @@ class UsageMonitorForegroundService : Service() {
             } else {
                 startForeground(Constants.NOTIFICATION_ID_MONITOR, notification)
             }
-        }
+        }.onFailure {
+            stopSelf()
+        }.isSuccess
     }
 
     private fun startLoop() {
@@ -231,16 +235,29 @@ class UsageMonitorForegroundService : Service() {
         var latestResumedTime = 0L
         var latestPausedTime = 0L
 
+        val resumedType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            UsageEvents.Event.ACTIVITY_RESUMED
+        } else {
+            @Suppress("DEPRECATION")
+            UsageEvents.Event.MOVE_TO_FOREGROUND
+        }
+        val pausedType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            UsageEvents.Event.ACTIVITY_PAUSED
+        } else {
+            @Suppress("DEPRECATION")
+            UsageEvents.Event.MOVE_TO_BACKGROUND
+        }
+
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
             when (event.eventType) {
-                UsageEvents.Event.ACTIVITY_RESUMED -> {
+                resumedType -> {
                     if (event.timeStamp >= latestResumedTime) {
                         latestResumedTime = event.timeStamp
                         latestResumed = event.packageName
                     }
                 }
-                UsageEvents.Event.ACTIVITY_PAUSED -> {
+                pausedType -> {
                     if (event.timeStamp >= latestPausedTime) {
                         latestPausedTime = event.timeStamp
                         latestPaused = event.packageName

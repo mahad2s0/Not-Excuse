@@ -34,6 +34,7 @@ class PreferencesDataStore(private val context: Context) {
         val TIME_TAMPER_DETECTED = booleanPreferencesKey("time_tamper_detected")
         val TIME_TAMPER_REASON = stringPreferencesKey("time_tamper_reason")
         val ACCESSIBILITY_DISCLOSURE_ACCEPTED = booleanPreferencesKey("accessibility_disclosure_accepted")
+        val LANGUAGE_CODE = stringPreferencesKey("app_language_code")
     }
 
     val preferencesFlow: Flow<UserPreferences> = context.notExcuseDataStore.data.map { prefs ->
@@ -51,7 +52,8 @@ class PreferencesDataStore(private val context: Context) {
             lastFridayReminderDateIso = prefs[Keys.LAST_FRIDAY_REMINDER_DATE_ISO] ?: "",
             timeTamperDetected = prefs[Keys.TIME_TAMPER_DETECTED] ?: false,
             timeTamperReason = prefs[Keys.TIME_TAMPER_REASON] ?: "",
-            accessibilityDisclosureAccepted = prefs[Keys.ACCESSIBILITY_DISCLOSURE_ACCEPTED] ?: false
+            accessibilityDisclosureAccepted = prefs[Keys.ACCESSIBILITY_DISCLOSURE_ACCEPTED] ?: false,
+            languageCode = prefs[Keys.LANGUAGE_CODE] ?: "bn"
         )
     }
 
@@ -79,6 +81,11 @@ class PreferencesDataStore(private val context: Context) {
 
     suspend fun setAccessibilityDisclosureAccepted(accepted: Boolean) {
         context.notExcuseDataStore.edit { it[Keys.ACCESSIBILITY_DISCLOSURE_ACCEPTED] = accepted }
+    }
+
+    suspend fun setLanguageCode(code: String) {
+        val normalized = if (code == "en") "en" else "bn"
+        context.notExcuseDataStore.edit { it[Keys.LANGUAGE_CODE] = normalized }
     }
 
     suspend fun saveTrustedClockAnchor(
