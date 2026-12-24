@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NOT EXCUSE</string>
+    <string name="accessibility_service_description">Monitors foreground app launches solely to enforce the daily usage limits you configured in NOT EXCUSE. Does not read screen text, messages, passwords, or keystrokes.</string>
+    <string name="device_admin_label">NOT EXCUSE Strict Protection</string>
+    <string name="device_admin_description">Optional device-policy component. On standard installs it cannot prevent uninstall or force-stop; package suspension requires explicit Device Owner provisioning.</string>
+    <string name="notification_channel_monitor">Usage Monitoring</string>
+    <string name="notification_channel_alerts">Limit &amp; Emergency Alerts</string>
+    <string name="notification_channel_friday">Friday Review Reminders</string>
+</resources>

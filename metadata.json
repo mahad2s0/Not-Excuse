@@ -1,0 +1,6 @@
+{
+  "name": "NOT EXCUSE",
+  "description": "Set permanent daily app usage limits, Friday-only adjustments, and persistent emergency access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

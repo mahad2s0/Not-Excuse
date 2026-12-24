@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ne_background">#FF0A0E17</color>
+    <color name="ne_surface">#FF121826</color>
+    <color name="ne_primary">#FF10B981</color>
+    <color name="ne_locked">#FFEF4444</color>
+    <color name="ne_warning">#FFF59E0B</color>
+    <color name="ne_icon_bg">#FF021E43</color>
+</resources>
